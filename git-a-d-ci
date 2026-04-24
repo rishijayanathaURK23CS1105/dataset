@@ -1,0 +1,26 @@
+# Q4 - GitHub Actions Docker CI
+
+# Secrets required:
+# DOCKER_USERNAME
+# DOCKER_PASSWORD
+
+# .github/workflows/docker-publish.yml
+name: Build and Push Docker Image
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - run: docker build -t ${{ secrets.DOCKER_USERNAME }}/python-app:latest .
+      - run: docker push ${{ secrets.DOCKER_USERNAME }}/python-app:latest

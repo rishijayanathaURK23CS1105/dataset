@@ -1,0 +1,27 @@
+# Q1 - Git Operations
+
+# Step 1 – Initialise repo & first commit
+git init myproject
+cd myproject
+
+echo "# My DevOps Project" > README.md
+git add README.md
+git commit -m "Initial commit: add README"
+
+# Step 2 – Create a feature branch
+git checkout -b feature/hello
+
+echo "Hello from feature branch" > hello.txt
+git add hello.txt
+git commit -m "feat: add hello.txt"
+
+# Step 3 – Push to GitHub
+git remote add origin https://github.com/<username>/myproject.git
+git push -u origin feature/hello
+
+# Step 4 – Merge & push main
+git checkout main
+git merge feature/hello
+git push origin main
+
+git log --oneline --graph
