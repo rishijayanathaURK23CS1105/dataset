@@ -1,5 +1,8 @@
 #.github/workflows/build-push.yml
 # Q7 - GitHub Actions Buildx ( Actions pipeline to automatically build and push a Docker image of a Python app to Docker Hub.)
+#after git add .
+#git commit -m "add workflow"
+#git push origin main 
 
 name: Docker Build & Push
 
